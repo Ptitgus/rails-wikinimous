@@ -1,0 +1,36 @@
+ <nav class="navbar navbar-expand-lg navbar-light bg-light d-flex">
+  <a class="navbar-brand ms-5" href="/articles">Wikinimous</a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav ml-auto">
+      <li>
+        <%= link_to  "New article", new_article_path, class: "btn btn-primary" %>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container mt-3">
+    <div class="row">
+      <div class="col-sm-8 offset-sm-2">
+
+        <h1>Editing article</h1>
+
+        <%= form_with model: @article do |form| %>
+      <div>
+        <%= form.label :title %>
+        <%= form.text_field :title %>
+      </div>
+      <div>
+        <%= form.label :content %>
+        <%= form.text_field :content %>
+      </div>
+      <%= form.submit %>
+    <% end %>
+
+      </div>
+    </div>
+  </div>
